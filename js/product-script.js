@@ -49,6 +49,18 @@ document.getElementById("defaultOpen").click();
 const TAX_RATE = 0.21;
 const SHIPPING_CENTS = 0;
 
+// Datos ficticios: solo sirven para la demo.
+const DEMO_SHIPPING = {
+    name: { full_name: 'Cliente de Prueba' },
+    address: {
+        address_line_1: 'Calle Falsa 123',
+        admin_area_2: 'Madrid',
+        admin_area_1: 'Madrid',
+        postal_code: '28001',
+        country_code: 'ES'
+    }
+};
+
 const quantityInput = document.querySelector('.qt-value');
 const unitPriceCents = Math.round(parseFloat(document.getElementById('product-price').textContent) * 100);
 const productName = document.querySelector('.product-title').textContent.trim();
@@ -98,7 +110,8 @@ function buildPurchaseUnit() {
             tax: toAmount(unitTaxCents),
             quantity: String(quantity),
             category: 'PHYSICAL_GOODS'
-        }]
+        }],
+        shipping: DEMO_SHIPPING
     };
 }
 
